@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="留一個週末，沿著海風與巷弄，慢慢認識台灣。" />
+  <title>島上慢行｜台灣散步小誌</title>
+  <style>
+    :root {
+      --ink: #243b35;
+      --muted: #68766c;
+      --paper: #f7f5ee;
+      --green: #426c57;
+      --orange: #e89b68;
+      --line: rgba(36, 59, 53, .14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: auto; }
+    header { padding: 24px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .08em; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50% 50% 45% 55%; background: var(--green); color: white; font-size: 18px; transform: rotate(-8deg); }
+    .nav-links { display: flex; gap: 30px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--green); }
+    .hero { padding: 44px 0 84px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; }
+    .eyebrow { color: var(--green); font-size: 13px; font-weight: 700; letter-spacing: .18em; }
+    h1 { max-width: 540px; margin: 16px 0 18px; font-size: clamp(42px, 6vw, 72px); line-height: 1.18; letter-spacing: -.04em; }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy { max-width: 450px; color: var(--muted); font-size: 17px; }
+    .button { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 13px 20px; border-radius: 999px; background: var(--green); color: white; font-size: 14px; font-weight: 700; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); background: #315642; }
+    .hero-art { position: relative; min-height: 390px; overflow: hidden; border-radius: 48% 48% 18px 18px; background: linear-gradient(160deg, #d7e4d2 0%, #a9c6b0 48%, #6f9b83 100%); }
+    .sun { position: absolute; top: 46px; right: 60px; width: 88px; height: 88px; border-radius: 50%; background: #f3c582; box-shadow: 0 0 0 18px rgba(243,197,130,.18); }
+    .hill { position: absolute; bottom: -40px; left: -10%; width: 120%; height: 210px; border-radius: 50% 50% 0 0; background: #527c63; transform: rotate(-7deg); }
+    .hill.back { bottom: 48px; left: -20%; height: 170px; background: #759b7d; transform: rotate(10deg); }
+    .sea { position: absolute; bottom: 0; width: 100%; height: 82px; background: #6eaaa5; }
+    .path { position: absolute; bottom: 14px; left: 48%; width: 110px; height: 180px; border-radius: 50% 50% 0 0; background: #e8d9b6; transform: perspective(100px) rotateX(20deg); opacity: .95; }
+    .art-label { position: absolute; z-index: 2; bottom: 22px; left: 24px; padding: 8px 13px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; color: white; font-size: 12px; letter-spacing: .08em; backdrop-filter: blur(5px); }
+    section { padding: 66px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 28px; }
+    h2 { margin: 8px 0 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.25; letter-spacing: -.03em; }
+    .section-note { max-width: 330px; margin: 0; color: var(--muted); font-size: 14px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fffdf8; transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(36,59,53,.09); }
+    .card-art { position: relative; display: grid; place-items: center; height: 190px; overflow: hidden; font-size: 62px; }
+    .card-art::before, .card-art::after { content: ""; position: absolute; border-radius: 50%; }
+    .card-art::before { width: 220px; height: 150px; bottom: -84px; left: -10px; background: rgba(255,255,255,.32); }
+    .card-art::after { width: 170px; height: 120px; bottom: -65px; right: -10px; background: rgba(36,59,53,.1); }
+    .card-art span { z-index: 1; filter: drop-shadow(0 8px 10px rgba(36,59,53,.15)); }
+    .art-coast { background: linear-gradient(145deg, #f0c58a, #76aaa0); }
+    .art-city { background: linear-gradient(145deg, #e6a17a, #e8d3a7); }
+    .art-mountain { background: linear-gradient(145deg, #a8c5ab, #d8dfc2); }
+    .card-body { padding: 18px 20px 20px; }
+    .tag { color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+    h3 { margin: 6px 0 8px; font-size: 20px; }
+    .card-body p { margin: 0; color: var(--muted); font-size: 14px; }
+    .quote { margin: 40px 0 0; padding: 28px 32px; border-left: 3px solid var(--orange); border-radius: 0 14px 14px 0; background: #efede3; color: #52645a; font-size: 18px; }
+    .quote small { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+    .newsletter { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 38px; border-radius: 22px; background: #e5ece1; }
+    .newsletter p { max-width: 440px; margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+    .newsletter .button { margin: 0; white-space: nowrap; background: #d98052; }
+    footer { padding: 26px 0 36px; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 20px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 560px); }
+      .nav-links { gap: 16px; font-size: 13px; }
+      .hero { padding: 28px 0 54px; grid-template-columns: 1fr; gap: 30px; }
+      .hero-art { min-height: 300px; }
+      section { padding: 48px 0; }
+      .section-head { display: block; }
+      .section-note { margin-top: 12px; }
+      .cards { grid-template-columns: 1fr; }
+      .card-art { height: 180px; }
+      .newsletter { align-items: flex-start; flex-direction: column; padding: 26px; }
+    }
+    @media (max-width: 420px) { .nav-links { gap: 10px; } .nav-links a { font-size: 12px; } .brand { font-size: 13px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="島上慢行首頁"><span class="brand-mark">島</span>島上慢行</a>
+      <nav class="nav-links" aria-label="主要導覽">
+        <a href="#routes">散步路線</a>
+        <a href="#about">關於小誌</a>
+        <a href="#letter">慢慢通信</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">TAIWAN, AT YOUR OWN PACE</div>
+        <h1>把日子放慢，<br /><em>沿著島嶼走走。</em></h1>
+        <p class="hero-copy">不趕路，也沒有必去清單。收好一張車票，跟著海風、老街和山邊的光，找到自己的旅行節奏。</p>
+        <a class="button" href="#routes">看看散步提案 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-art" role="img" aria-label="日落時分的山海與小路插畫">
+        <div class="sun"></div><div class="hill back"></div><div class="hill"></div><div class="sea"></div><div class="path"></div>
+        <div class="art-label">留一個週末，去島上吹風</div>
+      </div>
+    </div>
+
+    <section id="routes">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">WEEKEND NOTES</div><h2>這週，去哪裡慢慢走？</h2></div>
+          <p class="section-note">三個不需要太多計畫的小提案。挑一個喜歡的方向，剩下的交給路上。</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="card-art art-coast"><span aria-hidden="true">🌊</span></div><div class="card-body"><div class="tag">東海岸・海風</div><h3>沿著海線看浪花</h3><p>搭一段慢車，在有陽光的海邊坐一會兒。花蓮到台東，適合把心事交給海。</p></div></article>
+          <article class="card"><div class="card-art art-city"><span aria-hidden="true">🏮</span></div><div class="card-body"><div class="tag">台南・巷弄</div><h3>迷路在老城午後</h3><p>從一杯茶開始，繞進安靜的小巷。老屋、樹影和甜點，剛好填滿半天。</p></div></article>
+          <article class="card"><div class="card-art art-mountain"><span aria-hidden="true">🌿</span></div><div class="card-body"><div class="tag">山城・綠意</div><h3>去山裡吸一口氣</h3><p>找條好走的步道，聽風穿過樹梢。不用走很遠，也能把腦袋清空一點。</p></div></article>
+        </div>
+        <blockquote class="quote" id="about">「旅行不一定要抵達哪裡。有時候，只是重新注意到身邊的風、光，還有自己。」<small>— 島上慢行，寫給想慢一點的你</small></blockquote>
+      </div>
+    </section>
+
+    <section id="letter" style="padding-top: 20px;">
+      <div class="wrap newsletter">
+        <div><div class="eyebrow">A LITTLE LETTER</div><h2>下次散步，見。</h2><p>偶爾寄一封小小的島上通信，分享新路線、沿途風景，還有一些慢下來的理由。</p></div>
+        <a class="button" href="mailto:hello@example.com?subject=%E5%B3%B6%E4%B8%8A%E6%85%A2%E8%A1%8C">寫信給我們 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© 2026 島上慢行・台灣散步小誌</span><span>慢慢走，會看見更多。</span></div></footer>
+</body>
+</html>
+
